@@ -3,6 +3,8 @@ const savedList = document.getElementById("saved");
 const savedEmpty = document.getElementById("saved-empty");
 const statusEl = document.getElementById("status");
 const search = document.getElementById("search");
+const savedHeading = document.getElementById("saved-heading");
+const jobsEmpty = document.getElementById("jobs-empty");
 
 let currentJobs = [];
 let savedJobs = [];
@@ -44,6 +46,7 @@ function createJobRow(job, buttonLabel, onClick, disabled = false) {
 }
 
 function renderSaved() {
+  savedHeading.textContent = `Saved jobs (${savedJobs.length})`;
   savedList.innerHTML = "";
   savedEmpty.hidden = savedJobs.length > 0;
   for (const job of savedJobs) {
@@ -52,6 +55,7 @@ function renderSaved() {
 }
 
 function renderJobs() {
+  jobsEmpty.hidden = currentJobs.length > 0;
   const savedIds = new Set(savedJobs.map((job) => job.id));
   jobsList.innerHTML = "";
   for (const job of currentJobs) {

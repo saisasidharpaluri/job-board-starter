@@ -56,4 +56,4 @@ I stored only an array of `jobId` strings in `saved.json` and joined them with `
 
 ## Tool use note
 
-An AI coding assistant (Antigravity) generated the initial implementation of `lib/saved.js`, the `/api/saved` routes in `server.js`, the UI updates in `public/index.html` and `public/app.js`, the test suite in `test/saved.test.js`, `.gitignore`, and this README section. *(Before submitting: update this line to describe what you reviewed, tested, or changed.)*
+An AI coding assistant (Antigravity) generated the initial implementation of `lib/saved.js`, the `/api/saved` routes in `server.js`, the initial UI updates in `public/index.html` and `public/app.js`, the test suite in `test/saved.test.js`, `.gitignore`, and this README section. I reviewed the code, ran the app locally to verify the Save and Remove flows (and checked that the tests pass), and added a live saved-jobs counter (`Saved jobs (N)`) and an empty search state message (`No jobs match your search.`).

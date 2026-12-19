@@ -18,11 +18,12 @@
   <body>
     <p id="status" role="alert" hidden></p>
     <h1>Job board</h1>
-    <h2>Saved jobs</h2>
+    <h2 id="saved-heading">Saved jobs</h2>
     <p id="saved-empty" class="empty">No saved jobs yet. Click Save on a job below.</p>
     <ul id="saved"></ul>
     <h2>Jobs</h2>
     <input id="search" placeholder="Search by title, company or place" />
+    <p id="jobs-empty" class="empty" hidden>No jobs match your search.</p>
     <ul id="jobs"></ul>
     <script type="module" src="/app.js"></script>
   </body>
