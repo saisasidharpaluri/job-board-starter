@@ -20,7 +20,40 @@ npm test       # runs the tests in test/
 - `public/`: the page and its script.
 - `test/`: tests, using Node's built-in test runner.
 
-## Your task
+## What I built
 
-See the work sample brief on insiderOne: add saved jobs (save, list, remove),
-with tests, and add a short section to this README about what you built.
+Added saved jobs functionality so students can save jobs and come back to them across page reloads and server restarts:
+
+- **`lib/saved.js`**: Helpers for loading/writing saved job IDs from a JSON file (`saved.json`), adding without duplicates, removing, and resolving saved IDs against `jobs.json`.
+- **`server.js`**: Added three JSON API endpoints:
+  - `GET /api/saved` — returns the list of saved job objects.
+  - `POST /api/saved` — accepts `{ "jobId": "..." }`, validates the request and job ID (`400` for bad JSON or missing/invalid `jobId`, `404` for an unknown job ID), prevents duplicates (`201` on new save, `200` if already saved), and persists to `saved.json`.
+  - `DELETE /api/saved/:jobId` — removes a saved job (`200`), or returns `404` if it is not saved (`400` on invalid encoding).
+- **`public/index.html` and `public/app.js`**: Added a **Saved jobs** section, a **Save** button on each job (changes to disabled **Saved** once saved), a **Remove** button on each saved job, an empty-state message, and an error banner for failed requests.
+- **`test/saved.test.js`**: Unit tests for `lib/saved.js` and HTTP integration tests for all `/api/saved` routes using Node's built-in test runner and isolated temporary directories.
+
+## How to run it and the tests
+
+Requires Node 20 or newer, with no packages to install.
+
+```bash
+npm start      # starts the server on http://localhost:3000
+npm test       # runs all tests in test/ (starter + saved jobs)
+```
+
+`saved.json` is created automatically on first save and is listed in `.gitignore`.
+
+## One decision I made and why
+
+I stored only an array of `jobId` strings in `saved.json` and joined them with `jobs.json` on read via `resolveSavedJobs`. That avoids duplicating job details (so stipend/title updates never go stale), keeps the saved file tiny and easy to deduplicate, and gracefully skips any saved ID that is later removed from `jobs.json`.
+
+## What I would do next
+
+- Serialize concurrent writes to `saved.json` (or write via temp file + rename) to prevent race conditions under rapid parallel requests.
+- Replace the single shared `saved.json` file with per-user storage/authentication (or a lightweight database like SQLite) so different students have their own lists.
+- Add optional notes or application status tags (e.g., Saved, Applied, Interviewing) to saved jobs.
+- Add basic browser/DOM tests to cover the Save/Remove button states and reload flow.
+
+## Tool use note
+
+An AI coding assistant (Antigravity) generated the initial implementation of `lib/saved.js`, the `/api/saved` routes in `server.js`, the UI updates in `public/index.html` and `public/app.js`, the test suite in `test/saved.test.js`, `.gitignore`, and this README section. *(Before submitting: update this line to describe what you reviewed, tested, or changed.)*
