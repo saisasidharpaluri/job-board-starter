@@ -6,13 +6,22 @@
     <title>Job board</title>
     <style>
       body { font-family: system-ui, sans-serif; margin: 0 auto; max-width: 640px; padding: 16px; }
-      li { border: 1px solid #ddd; border-radius: 8px; list-style: none; margin: 8px 0; padding: 12px; }
+      li { align-items: center; border: 1px solid #ddd; border-radius: 8px; display: flex; gap: 12px; justify-content: space-between; list-style: none; margin: 8px 0; padding: 12px; }
       ul { padding: 0; }
       input { font-size: 16px; padding: 8px; width: 100%; box-sizing: border-box; }
+      button { border: 1px solid #ccc; border-radius: 6px; cursor: pointer; flex-shrink: 0; font-size: 14px; padding: 6px 12px; }
+      button:disabled { cursor: default; opacity: 0.6; }
+      #status { background: #fdecec; border: 1px solid #f5c2c2; border-radius: 6px; color: #8a1f1f; padding: 8px 12px; }
+      .empty { color: #555; }
     </style>
   </head>
   <body>
-    <h1>Jobs</h1>
+    <p id="status" role="alert" hidden></p>
+    <h1>Job board</h1>
+    <h2>Saved jobs</h2>
+    <p id="saved-empty" class="empty">No saved jobs yet. Click Save on a job below.</p>
+    <ul id="saved"></ul>
+    <h2>Jobs</h2>
     <input id="search" placeholder="Search by title, company or place" />
     <ul id="jobs"></ul>
     <script type="module" src="/app.js"></script>
